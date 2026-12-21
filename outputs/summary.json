@@ -1,0 +1,146 @@
+{
+  "config": {
+    "steps": 1800,
+    "seq_len": 8,
+    "hidden_dim": 14,
+    "lr": 0.015,
+    "seed": 42,
+    "backend": "pure",
+    "output_dir": "outputs"
+  },
+  "elapsed_seconds": 27.578,
+  "ground_truth_drifts": [
+    {
+      "step": 350,
+      "end_step": 350,
+      "stream_ids": [
+        0
+      ],
+      "drift_type": "sudden",
+      "description": "Stream 0 (Thermal) sudden offset & coupling inversion"
+    },
+    {
+      "step": 700,
+      "end_step": 880,
+      "stream_ids": [
+        1
+      ],
+      "drift_type": "gradual",
+      "description": "Stream 1 (Load) gradual transition to high-frequency regime"
+    },
+    {
+      "step": 1050,
+      "end_step": 1280,
+      "stream_ids": [
+        2
+      ],
+      "drift_type": "incremental",
+      "description": "Stream 2 (Vibration) incremental calibration & weight drift"
+    },
+    {
+      "step": 1450,
+      "end_step": 1450,
+      "stream_ids": [
+        0,
+        1,
+        2
+      ],
+      "drift_type": "multi_sudden_recurring",
+      "description": "Simultaneous multi-stream shift + recurring thermal pattern"
+    }
+  ],
+  "summary": {
+    "Static LSTM (No Adaptation)": {
+      "mae": 0.8317847345297034,
+      "rmse": 1.044400930328884,
+      "peak_rolling_mae": 1.888939834781663,
+      "drift_detections": 0.0,
+      "stream_detections": 0.0,
+      "gradient_updates": 153.0
+    },
+    "Periodic Retrain LSTM": {
+      "mae": 0.25151176192849417,
+      "rmse": 0.3626695180057745,
+      "peak_rolling_mae": 0.8787214805188266,
+      "drift_detections": 0.0,
+      "stream_detections": 0.0,
+      "gradient_updates": 1814.0
+    },
+    "ADWIN + LSTM (Self-Adaptive)": {
+      "mae": 0.25391767367301177,
+      "rmse": 0.34739844115993845,
+      "peak_rolling_mae": 0.6593879475614278,
+      "drift_detections": 2.0,
+      "stream_detections": 7.0,
+      "gradient_updates": 1902.0
+    }
+  },
+  "adaptation_events": [
+    {
+      "step": 366,
+      "trigger_type": "stream_drift",
+      "drifted_streams": [
+        0
+      ],
+      "pre_error_mae": 0.490521404774723,
+      "adwin_error_width": 327,
+      "lr_applied": 0.0225
+    },
+    {
+      "step": 397,
+      "trigger_type": "error_drift",
+      "drifted_streams": [],
+      "pre_error_mae": 0.5474196112631001,
+      "adwin_error_width": 294,
+      "lr_applied": 0.033
+    },
+    {
+      "step": 814,
+      "trigger_type": "stream_drift",
+      "drifted_streams": [
+        1
+      ],
+      "pre_error_mae": 0.2329805678314747,
+      "adwin_error_width": 417,
+      "lr_applied": 0.0225
+    },
+    {
+      "step": 1131,
+      "trigger_type": "stream_drift",
+      "drifted_streams": [
+        2
+      ],
+      "pre_error_mae": 0.10258782162889421,
+      "adwin_error_width": 606,
+      "lr_applied": 0.0225
+    },
+    {
+      "step": 1266,
+      "trigger_type": "stream_drift",
+      "drifted_streams": [
+        2
+      ],
+      "pre_error_mae": 0.18198182765036905,
+      "adwin_error_width": 741,
+      "lr_applied": 0.0225
+    },
+    {
+      "step": 1463,
+      "trigger_type": "stream_drift",
+      "drifted_streams": [
+        2
+      ],
+      "pre_error_mae": 0.22926923709167776,
+      "adwin_error_width": 938,
+      "lr_applied": 0.0225
+    },
+    {
+      "step": 1486,
+      "trigger_type": "error_drift",
+      "drifted_streams": [],
+      "pre_error_mae": 0.46805171338028656,
+      "adwin_error_width": 449,
+      "lr_applied": 0.033
+    }
+  ]
+}

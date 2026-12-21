@@ -1,0 +1,5 @@
+# Optional dependencies for PyTorch backend and Matplotlib plotting.
+# The project also runs out-of-the-box with Python 3.10+ standard library only!
+torch>=2.1.0
+numpy>=1.24.0
+matplotlib>=3.7.0
