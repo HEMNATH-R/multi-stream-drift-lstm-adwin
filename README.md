@@ -235,3 +235,38 @@ python main.py --backend torch --steps 1800
 
 ### Viewing the Visual Dashboard
 Open `outputs/report.html` in any web browser to inspect the multi-stream telemetry plots, rolling MAE curves, target vs. prediction alignment, and adaptation event table.
+
+## 9. Output:
+
+<img width="1290" height="1001" alt="image" src="https://github.com/user-attachments/assets/d61cb70c-2922-4de1-b1ed-6efde50c8e79" />
+
+<img width="1287" height="977" alt="image" src="https://github.com/user-attachments/assets/5d3d06e6-64d0-4719-ae2c-53a2936616b4" />
+
+<img width="1288" height="472" alt="image" src="https://github.com/user-attachments/assets/96af3c3a-7718-4a62-ae99-2ff3ed49943a" />
+
+
+
+
+## 10. Test cases:
+
+<img width="1100" height="617" alt="image" src="https://github.com/user-attachments/assets/470c9692-98b1-4cbc-93ff-751f59fcbcef" />
+
+## 11. References:
+
+ADWIN Algorithm:
+1. A. Bifet and R. Gavaldà, "Learning from Time-Changing Data with Adaptive Windowing," in Proceedings of the 2007 SIAM International Conference on Data Mining (SDM), 2007, pp. 443–448.
+Long Short-Term Memory (LSTM):
+2. S. Hochreiter and J. Schmidhuber, "Long Short-Term Memory," Neural Computation, vol. 9, no. 8, pp. 1735–1780, 1997.
+LSTM Forget-Gate Bias Initialization:
+3. F. A. Gers, J. Schmidhuber, and F. Cummins, "Learning to Forget: Continual Prediction with LSTM," Neural Computation, vol. 12, no. 10, pp. 2451–2471, 2000.
+Concept Drift Adaptation Survey & Prequential Evaluation:
+4. J. Gama, I. Žliobaitė, A. Bifet, M. Pechenizkiy, and A. Bouchachia, "A Survey on Concept Drift Adaptation," ACM Computing Surveys (CSUR), vol. 46, no. 4, pp. 1–37, 2014.
+Adam Optimizer:
+5. D. P. Kingma and J. Ba, "Adam: A Method for Stochastic Optimization," in International Conference on Learning Representations (ICLR), 2015.
+Online Variance / Welford Merging:
+6. B. P. Welford, "Note on a Method for Calculating Corrected Sums of Squares and Products," Technometrics, vol. 4, no. 3, pp. 419–420, 1962; T. F. Chan, G. H. Golub, and R. J. LeVeque, "Updating Formulae and a Pairwise Algorithm for Computing Sample Variances," 1979.
+
+
+## 12. Result:
+
+The project demonstrates a self-adaptive approach for handling concept drift in multiple data streams using LSTM and ADWIN algorithms. LSTM provides sequential prediction, while ADWIN detects changes in incoming data. When drift occurs, the model can be adapted to new data patterns. This approach helps maintain reliable predictions in continuously changing environments.
